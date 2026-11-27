@@ -1,7 +1,23 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YDS Bahçem · 2027</title><style>
 *{box-sizing:border-box}body{margin:0;background:#faf6f1;color:#34473d;font:16px system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:18px}header{background:linear-gradient(125deg,#e3eedc,#f9e4eb);border:1px solid #e1ded2;border-radius:26px;padding:30px 24px;position:relative;overflow:hidden}header:after{content:'🌷 🦋 🌼';position:absolute;right:15px;top:12px;font-size:28px;opacity:.8}h1,h2,h3{font-family:Georgia,serif;margin:0 0 12px}h1{font-size:clamp(32px,6vw,52px)}h2{font-size:24px}p{line-height:1.55;margin:8px 0}.sub{color:#68776d;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:16px 0}.stat,.panel,.day{background:#fffdf9;border:1px solid #e5e1d7;border-radius:18px;padding:17px}.stat strong{font-size:26px;display:block;color:#547b58}.panel{margin:15px 0}.bar{height:12px;background:#e9e8de;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#91b48a,#dc9eb1);transition:width .2s}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid #d5dfce;border-radius:12px;background:#e4efde;color:#34473d;padding:10px 14px;font-weight:600}button.active,button.primary{background:#537a58;color:white}button:hover{filter:brightness(.97)}input,textarea,select{width:100%;padding:10px;border:1px solid #d8dfd2;border-radius:10px;background:#fff;color:#34473d}input[type=checkbox]{width:20px;height:20px;accent-color:#648b67;flex:none}label{display:block;font-size:13px;color:#5b6b60;margin:6px 0}.task{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.task input{margin-top:1px}.task:has(input:checked) span{text-decoration:line-through;color:#819080}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}.day{padding:15px;display:flex;flex-direction:column;gap:6px}.day.complete{background:#edf5e7;border-color:#a9c49f}.day h3{font-size:19px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}.weeknav{display:flex;gap:8px;align-items:center}.weeknav select{flex:1;min-width:0}.weeknav button{padding:10px}.hidden{display:none!important}.note{background:#f9eee5;padding:12px;border-radius:12px;font-size:13px}.pill{font-size:12px;background:#f4e4eb;border-radius:20px;padding:5px 10px;display:inline-block}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e6e4da;text-align:left}textarea{resize:vertical;min-height:66px}.flowergrid{display:grid;grid-template-columns:repeat(15,1fr);gap:5px;margin:12px 0}.flowergrid button{padding:6px 0;font-size:16px;background:#f1eee7;min-width:0}.flowergrid button.bloom{background:#e3efd9}.flowergrid button.partial{background:#f7e1e7}.muted{color:#788579}footer{text-align:center;color:#788579;font-size:13px;padding:20px}svg{max-width:100%;height:auto} @media(max-width:550px){main{padding:10px}header{padding:25px 16px}header:after{font-size:19px} .flowergrid{grid-template-columns:repeat(10,1fr)} .weeknav button{padding:8px}.days{grid-template-columns:1fr}}
+
+.day-links{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.day-links button{padding:7px 4px;text-align:center;font-size:14px;line-height:1.35}
+.day-links .rest-link{background:#f6ebe8;border-color:#e8d7d2}
+.day-links [aria-current="date"]{background:#537a58;color:#fff}
+.day-heading{scroll-margin-top:12px}
+.day-heading:focus{outline:2px solid #537a58;outline-offset:4px;border-radius:3px}
+.day-task{border-top:1px solid #e7e3da;padding:9px 0;margin:0;min-height:45px;align-items:flex-start}
+.task-copy{min-width:0;line-height:1.45;overflow-wrap:anywhere}
+.task-source{display:block;font-size:15px;font-weight:700;color:#34533b}
+.task-detail{display:block;font-size:14px;color:#4b5f51}
+.task-detail+.task-source{margin-top:6px}
+.day-task:has(input:checked) .task-source{color:#5b7060}
+.day.rest{background:#fbf1ee;border-color:#eadad3}
+.day.rest p{font-size:14px;margin:0}
+@media(max-width:550px){.day-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style></head><body><main><header><p class="sub">🌿 30 HAFTALIK KİŞİSEL ÇALIŞMA GÜNLÜĞÜ</p><h1>YDS Bahçem</h1><p>Her gün küçük bir adım, haziranda büyük bir hedef. 🌸</p><span class="pill">30 Kasım 2026 – 27 Haziran 2027</span> <span class="pill">80+ hedef · 90 dk × 6 gün</span></header><div class="grid" id="stats"></div><div class="bar"><i id="overall"></i></div><nav><button data-tab="plan" class="active">🌷 Günlük plan</button><button data-tab="garden">🦋 Bahçem</button><button data-tab="exams">📈 Denemeler</button><button data-tab="guide">📚 Rehber</button><button data-tab="backup">☁️ Eşitleme ve yedek</button></nav>
-<section id="plan" class="tab panel"><div class="weeknav"><button id="prev">‹</button><select id="weekSelect" aria-label="Hafta seç"></select><button id="next">›</button><button id="today">Bugün</button></div><h2 id="topic" style="margin-top:18px"></h2><p id="vocab"></p><p class="sub" id="routine"></p><div class="bar"><i id="weekbar"></i></div><p id="weekprogress" class="sub"></p><div id="days" class="days"></div><p class="note">Pazar dinlenme/telafi. Geniş sayfa aralıklarında 90 dakikaya sığan seçili soruları çöz; yetişmeyen işi not al. Yoğun günlerde 30 dakika: 10 dk tekrar, 5 dk yeni kelime, 15 dk okuma veya gramer.</p></section>
+<section id="plan" class="tab panel"><div class="weeknav"><button id="prev">‹</button><select id="weekSelect" aria-label="Hafta seç"></select><button id="next">›</button><button id="today">Bugün</button></div><h2 id="topic" style="margin-top:18px"></h2><p id="vocab"></p><p class="sub" id="routine"></p><div class="bar"><i id="weekbar"></i></div><p id="weekprogress" class="sub"></p><div id="dayLinks" class="day-links" role="group" aria-label="Plan günü seç"></div><div id="days" class="days"></div><p class="note">Geniş sayfa aralıklarında 90 dakikaya sığan seçili soruları çöz; yetişmeyen işi not al. Yoğun günlerde 30 dakika: 10 dk tekrar, 5 dk yeni kelime, 15 dk okuma veya gramer.</p></section>
 <section id="garden" class="tab panel hidden"><h2>🌼 Emek bahçen</h2><p>Her tamamlanan gün bir çiçek açtırır. Bir güne dokunarak ilgili haftaya gidebilirsin.</p><div id="flowers" class="flowergrid"></div><p class="sub">🌱 Başlanmadı · 🌿 Kısmen tamamlandı · 🌸 Tamamlandı</p><h3>Aylık kontrol hedefleri</h3><div class="scroll"><table><tr><th>Ay</th><th>Puan</th><th>Doğru</th></tr><tr><td>Aralık</td><td>35</td><td>28</td></tr><tr><td>Ocak</td><td>45</td><td>36</td></tr><tr><td>Şubat</td><td>55</td><td>44</td></tr><tr><td>Mart</td><td>65</td><td>52</td></tr><tr><td>Nisan</td><td>72,5</td><td>58</td></tr><tr><td>Mayıs</td><td>80</td><td>64</td></tr><tr><td>Haziran</td><td>85–90</td><td>68–72</td></tr></table></div><p class="sub">Bunlar başlangıç seviyen ölçülmeden belirlenen esnek hedeflerdir.</p></section>
 <section id="exams" class="tab panel hidden"><h2>📈 Deneme günlüğü</h2><form id="examForm"><label>Deneme adı<input id="examName" maxlength="240" required placeholder="Örn. Mart 2019 YDS"></label><div class="row"><label>Tarih<input type="date" id="examDate" required></label><label>Doğru<input type="number" id="correct" min="0" max="80" required></label><label>Yanlış<input type="number" id="wrong" min="0" max="80" required></label></div><label>Oturum<select id="examMode"><option>Tek oturum (180 dk)</option><option>İki oturum (90 + 90 dk)</option></select></label><label>Yanlışların / eksik konuların<textarea id="examNote" maxlength="16000"></textarea></label><p id="scorePreview">Puan: —</p><button class="primary">Denemeyi kaydet</button></form><div id="examChart"></div><div id="examList"></div><p class="note">80 puan = 64 doğru; 85 = 68 doğru; 90 = 72 doğru. Yanlışlar doğruları götürmez. Nisan itibarıyla en az üç kesintisiz 180 dakikalık deneme hedefle.</p></section>
 <section id="guide" class="tab panel hidden"><h2>📚 Dokuz kaynak & çalışma rehberi</h2><div id="books"></div><h3>Kelime yöntemi</h3><p>Günde 15–20 yeni kelime; anlam, eş anlam, kelime ailesi, kalıp ve örnek cümle. Tekrar: 1, 3, 7, 14 gün sonra.</p><p><b>significant:</b> önemli, kayda değer; considerable, substantial; significance, significantly; significant impact.</p><h3>Gramer (30 dk)</h3><p>15 dk konu, 5 dk kendi cümlelerin, 10 dk uygulama. Özne, ana fiil, nesne, yan cümle ve zamanı belirle.</p><p>Researchers / who study climate change / have identified / several important factors.</p><h3>Reading (25 dk)</h3><p>5 dk ilk okuma, 5 dk ana fikir ve kelimeler, 5 dk zor cümle analizi, 5 dk soru, 5 dk yanlış analizi.</p><h3>Başlangıç ölçümü</h3><p>Akın Dil Mart 2019 YDS, s. 189: ilk hafta veya aralık sonunda iki günlük 90 dk oturum. Bu iki günün planının yerine geçer. Sonucu deneme günlüğüne kaydet.</p><h3>Yedek denemeler</h3><p>Çıkmış sınavlar: Nisan 2021 s. 283, Ekim 2021 s. 307, Nisan 2022 s. 333. Advanced mini test 18–32 ve diğer tam denemeler ihtiyaç halinde. 21–32 ve tam deneme sayfaları fotoğrafta bulanık olduğundan numarayla gösterilmiştir.</p></section>
@@ -12,7 +28,157 @@ const date=(w,d)=>{let x=new Date(W[w].start+'T12:00:00');x.setDate(x.getDate()+
 function tab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='garden')garden();if(id==='exams')exams();if(id==='backup')save()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('weekSelect').innerHTML=W.map((w,i)=>`<option value="${i}">${i+1}. hafta · ${fmt(date(i,0))}</option>`).join('');$('weekSelect').onchange=e=>{selected=+e.target.value;render()};$('prev').onclick=()=>{selected=Math.max(0,selected-1);render()};$('next').onclick=()=>{selected=Math.min(29,selected+1);render()};$('today').onclick=()=>{selected=Math.max(0,Math.min(29,Math.floor((new Date()-new Date('2026-11-30T00:00:00'))/604800000)));render()};
 function weekProgress(){let n=W[selected].rows.filter((r,i)=>complete(get(selected,i))).length;$('weekbar').style.width=n/6*100+'%';$('weekprogress').textContent=n+'/6 gün tamamlandı'}
-function render(){let w=W[selected];$('weekSelect').value=selected;$('topic').textContent=`${selected+1}. Hafta · ${w.topic}`;$('vocab').textContent=w.vocab?'🌿 Haftanın kelime kaynağı: '+w.vocab:'🌿 Günlük kelime: ilgili metinden veya Reading Words tekrarından 15–20 kelime';$('routine').textContent=selected<13?'25 dk kelime · 30 dk gramer · 25 dk okuma · 10 dk analiz':selected<18?'20 dk kelime · 25 dk teknik · 25 dk okuma · 20 dk soru/analiz':'Test günlerinde 90 dk süreli çözüm; analiz günlerinde kelime tekrarı ve hatalar.';$('days').innerHTML=w.rows.map((r,d)=>{let a=get(selected,d),isTest=/90 dk deneme|Süreli çözüm/.test(r[1]);let tasks=isTest?[r[0],r[1],'Cevapları işaretle','Sonraki analiz için not al']:['Kelime ve tekrar',r[0],r[1],'Kısa soru / yanlış analizi'];return `<article class="day ${complete(a)?'complete':''}" data-day="${d}"><h3>${esc(fmt(date(selected,d)))} ${complete(a)?'🌸':'🌱'}</h3>${tasks.map((t,j)=>`<label class="task"><input type="checkbox" data-j="${j}" ${a.checks[j]?'checked':''}><span>${esc(t)}</span></label>`).join('')}<div class="row"><label>Dakika<input data-field="minutes" type="number" min="0" max="1440" value="${esc(a.minutes)}" placeholder="90"></label><label>Yeni kelime<input data-field="words" type="number" min="0" max="1000" value="${esc(a.words)}" placeholder="15"></label></div><label>Notlar / biten sayfalar<textarea data-field="note" placeholder="Bugün ne öğrendim?" maxlength="16000">${esc(a.note)}</textarea></label><label>Kelime defteri<textarea data-field="vocabulary" maxlength="16000" placeholder="Kelime — anlamı veya örnek cümle">${esc(a.vocabulary)}</textarea></label></article>`}).join('');$('days').querySelectorAll('article').forEach(el=>{let d=+el.dataset.day;el.querySelectorAll('input,textarea').forEach(inp=>{inp.addEventListener('input',()=>{let a=get(selected,d);if(inp.type==='checkbox')a.checks[+inp.dataset.j]=inp.checked;else a[inp.dataset.field]=inp.value;state.days[key(selected,d)]=a;save();weekProgress();el.classList.toggle('complete',complete(a));el.querySelector('h3').textContent=fmt(date(selected,d))+' '+(complete(a)?'🌸':'🌱')})})});weekProgress()}
+const sources = {
+  starter: 'Starter Grammar',
+  grammar: 'İngilizce Ders Notları',
+  reading: '100 Reading',
+  words: 'Reading Words Exclusive',
+  exclusive: 'The Exclusive',
+  deep: 'Deep Reading',
+  yargi: 'Yargı Soru Bankası',
+  past: 'Akın Dil Çıkmış Sorular',
+  advanced: '40 Advanced Tests',
+};
+
+const activity = (title, detail) => ({ title, detail });
+const range = (first, last) => first === last ? String(first) : `${first}–${last}`;
+const examTitle = /^(\p{L}+ \d{4} YDS|Advanced tam deneme \d+)/u;
+
+function examTask(raw, week, day) {
+  const [, name] = raw.match(examTitle);
+  const source = name.startsWith('Advanced') ? sources.advanced : sources.past;
+  const page = raw.match(/\(s\. (\d+)\)/)?.[1];
+  const precedingPage = week.rows.slice(0, day).find(row => row[0].startsWith(name))?.[0].match(/\(s\. (\d+)\)/)?.[1];
+  const questions = raw.match(/, (\d+–\d+)$/)?.[1];
+  return activity(source, [
+    name.replace('Advanced tam deneme', 'Tam deneme'),
+    questions && `soru ${questions}`,
+    (page ?? precedingPage) && `sınav başlangıcı s. ${page ?? precedingPage}`,
+  ].filter(Boolean).join(' · '));
+}
+
+function readingTask(raw, weekNumber) {
+  const [, amount, tail] = raw.match(/^(?:100 )?Reading (\d+(?:–\d+)?)(.*)$/) ?? [];
+  if (!amount) return activity(sources.reading, raw.replace(/^100 Reading\s*/, ''));
+  if (weekNumber === 1 || (weekNumber <= 3 && /; parça|; temel okuma/.test(tail))) {
+    const [, basic, page] = tail.match(/temel okuma (\d+)(?: \((\d+)\))?/) ?? [];
+    if (basic) return activity(sources.reading, `Temel okuma ${basic} · s. ${page ?? amount}`);
+    return activity(sources.reading, tail.replace(/^; parça /, 'Okuma parçası '));
+  }
+  const extra = tail.replace(/^[;, ]+/, '');
+  return activity(sources.reading, [`Okuma parçası ${amount}`, extra].filter(Boolean).join(' · '));
+}
+
+function weeklyWords(specification, day) {
+  const [, first, end, theme] = specification.match(/^Reading Words (\d+)(?:–(\d+)|\+) · (.+)$/);
+  const start = Number(first);
+  if (!end) return activity(sources.words, `${theme} · s. ${start}’ten itibaren kaldığın yerden 15–20 kelime`);
+  const count = Number(end) - start + 1;
+  const from = start + Math.floor(day * count / 6);
+  const to = start + Math.floor((day + 1) * count / 6) - 1;
+  return activity(sources.words, `${theme} · s. ${range(from, to)} · bu sayfalardan 15–20 kelime seç`);
+}
+
+function explainTask(raw, week, day, weekNumber) {
+  if (examTitle.test(raw)) return examTask(raw, week, day);
+  if (/^Deneme (?:yanlış )?analizi$|^Son deneme analizi$/.test(raw)) {
+    const pastDay = week.rows.slice(0, day).find(row => examTitle.test(row[0]));
+    if (pastDay) {
+      const paper = examTask(pastDay[0], week, 0);
+      return activity(paper.title, `${pastDay[0].match(examTitle)[1].replace('Advanced tam deneme', 'Tam deneme')} · yanlış ve boş soruları incele`);
+    }
+  }
+  const [, mini] = raw.match(/^Test (\d+) analizi$/) ?? [];
+  if (mini) return activity(sources.advanced, `Mini Test ${mini} · yanlış ve boş soruları incele`);
+  if (raw.startsWith('Advanced Mini Test')) return activity(sources.advanced, raw.slice('Advanced '.length));
+
+  const [, from, to, page] = raw.match(/^Deep Reading (\d+)(?:–(\d+))?(?: \(s\. (\d+)\))?$/) ?? [];
+  if (from) {
+    const firstPage = Number(page) || (Number(from) - 1) * 4 + 1;
+    const lastPage = (Number(to ?? from) - 1) * 4 + 4;
+    return activity(sources.deep, `Parça ${to ? `${from}–${to}` : from} · s. ${range(firstPage, lastPage)}`);
+  }
+  if (raw.startsWith('Reading Words ')) {
+    return activity(sources.reading, raw.replace(/^Reading Words \d+–\d+; parça /, 'Okuma parçası '));
+  }
+  if (/^(?:100 )?Reading /.test(raw)) return readingTask(raw, weekNumber);
+  if (raw.startsWith('Yargı ')) {
+    const section = raw.slice('Yargı '.length)
+      .replace(/^Sentence Completion/, 'Cümle tamamlama')
+      .replace(/^Vocabulary/, 'Kelime testleri')
+      .replace(/^Grammar/, 'Gramer testleri')
+      .replace(/^Paragraph/, 'Paragraf');
+    return activity(sources.yargi, section);
+  }
+  if (raw.includes(' ve Yargı ')) {
+    const [past, extra] = raw.split(' ve Yargı ');
+    return [explainTask(past, week, day, weekNumber), activity(sources.yargi, `Haftanın soru tiplerinden ${extra} sorular`)];
+  }
+  const bookPrefixes = [
+    ['Starter', sources.starter], ['Ders Notları', sources.grammar],
+    ['Exclusive', sources.exclusive], ['Çıkmış Sorular', sources.past],
+  ];
+  for (const [prefix, title] of bookPrefixes) {
+    if (!raw.startsWith(`${prefix} `) && !raw.startsWith(`${prefix},`)) continue;
+    const detail = raw.slice(prefix.length).replace(/^[, ]+/, '');
+    if (detail === '17–72, Present bölümü') return activity(title, 's. 17–72 aralığından yalnız Present bölümü');
+    return activity(title, /^\d/.test(detail) ? `s. ${detail}` : detail.replace('(437+)', '(s. 437 ve sonrası)'));
+  }
+
+  if (raw === 'Puanı kaydet') return activity('Denemeler', 'Doğru ve yanlış sayını uygulamaya kaydet');
+  if (raw === '90 dk deneme' || raw === 'Süreli çözüm') return activity('Süre', '90 dakika süre tut');
+  if (raw === 'Akademik okuma') return activity('Okuma yöntemi', 'Ana fikir, bağlaçlar ve zor cümleleri işaretle');
+  if (raw === 'Dinlenme') return activity('Dinlenme', 'Bugün için yeni çalışma yok');
+  if (/When, while|Who, which|Relative Clause Reduction|^Since, for/.test(raw)) {
+    return activity(sources.grammar, raw);
+  }
+  return activity('Tekrar ve analiz', raw);
+}
+
+function dailyPlan(week, day, weekNumber) {
+  const [first, second] = week.rows[day];
+  const task = raw => [].concat(explainTask(raw, week, day, weekNumber));
+  const timed = /90 dk deneme|Süreli çözüm/.test(second);
+  if (timed) return [task(first), task(second), [activity('Cevaplar', 'Cevaplarını işaretle')], [activity('Deneme notu', 'Analiz için zorlandığın soruları not al')]];
+
+  let vocabulary;
+  const [, vocabPages] = second.match(/^Reading Words (\d+–\d+);/) ?? [];
+  const [, readingVocab] = second.match(/^100 Reading (\d+–\d+); (?:temel okuma \d+ \(|parça )/) ?? [];
+  if (vocabPages) vocabulary = activity(sources.words, `s. ${vocabPages} · kelime ve tekrar`);
+  else if (readingVocab) vocabulary = activity(sources.reading, `Kelime bölümü · s. ${readingVocab}`);
+  else if (week.vocab) vocabulary = weeklyWords(week.vocab, day);
+  else if (second.startsWith('Deep Reading ')) vocabulary = activity(sources.deep, 'Bugünkü parçadan 15–20 kelime seç veya eski kelimeleri tekrar et');
+  else if (/(?:^| )Reading \d/.test(second)) vocabulary = activity(sources.reading, 'Bugünkü parçadan 15–20 kelime seç');
+  else vocabulary = activity(sources.words, 'Son çalıştığın bölümdeki kelimeleri tekrar et');
+
+  const finalTask = activity('Kısa analiz', 'Bugünkü yanlışlarından veya zorlandığın bir sorudan kısa not çıkar');
+  return [[vocabulary], task(first), task(second), [finalTask]];
+}
+
+const weekdayLabels = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+function goToStudyDay(day) {
+  const heading = $('study-day-' + day);
+  if (heading) { heading.focus({preventScroll:true}); heading.scrollIntoView({block:'start'}); }
+}
+function renderDayLinks() {
+  const today = iso(new Date());
+  $('dayLinks').innerHTML = weekdayLabels.map((name, day) => {
+    const when = date(selected, day);
+    return '<button type="button" data-jump="'+day+'" class="'+(day === 6 ? 'rest-link' : '')+'" aria-label="'+esc(fmt(when))+'" '+(iso(when) === today ? 'aria-current="date"' : '')+'>'+name+' '+when.getDate()+'</button>';
+  }).join('');
+  $('dayLinks').onclick = event => {
+    const button = event.target.closest('[data-jump]');
+    if (button) goToStudyDay(+button.dataset.jump);
+  };
+}
+function studyTaskMarkup(items, index, checked) {
+  const labels = items.map(item => '<strong class="task-source">'+esc(item.title)+'</strong><span class="task-detail">'+esc(item.detail)+'</span>').join('');
+  return '<label class="task day-task"><input type="checkbox" data-j="'+index+'" '+(checked ? 'checked' : '')+'><span class="task-copy">'+labels+'</span></label>';
+}
+function restDayMarkup() {
+  return '<article class="day rest"><h3 id="study-day-6" class="day-heading" tabindex="-1">'+esc(fmt(date(selected,6)))+' 🍃</h3><p><strong>Dinlenme veya telafi.</strong> Bu haftadan yarım kalan sayfa, test veya kelime varsa tamamla. İlerleme hesabı haftanın altı çalışma gününe göre yapılır.</p></article>';
+}
+function render(){let w=W[selected];renderDayLinks();$('weekSelect').value=selected;$('topic').textContent=`${selected+1}. Hafta · ${w.topic}`;$('vocab').textContent=w.vocab?'🌿 Haftanın kelime kaynağı: '+w.vocab:'🌿 Günlük kelime: ilgili metinden veya Reading Words tekrarından 15–20 kelime';$('routine').textContent=selected<13?'25 dk kelime · 30 dk gramer · 25 dk okuma · 10 dk analiz':selected<18?'20 dk kelime · 25 dk teknik · 25 dk okuma · 20 dk soru/analiz':'Test günlerinde 90 dk süreli çözüm; analiz günlerinde kelime tekrarı ve hatalar.';$('days').innerHTML=w.rows.map((r,d)=>{let a=get(selected,d);const tasks=dailyPlan(w,d,selected+1);return `<article class="day ${complete(a)?'complete':''}" data-day="${d}"><h3 id="study-day-${d}" class="day-heading" tabindex="-1">${esc(fmt(date(selected,d)))} ${complete(a)?'🌸':'🌱'}</h3>${tasks.map((items,j)=>studyTaskMarkup(items,j,a.checks[j])).join('')}<div class="row"><label>Dakika<input data-field="minutes" type="number" min="0" max="1440" value="${esc(a.minutes)}" placeholder="90"></label><label>Yeni kelime<input data-field="words" type="number" min="0" max="1000" value="${esc(a.words)}" placeholder="15"></label></div><label>Notlar / biten sayfalar<textarea data-field="note" placeholder="Bugün ne öğrendim?" maxlength="16000">${esc(a.note)}</textarea></label><label>Kelime defteri<textarea data-field="vocabulary" maxlength="16000" placeholder="Kelime — anlamı veya örnek cümle">${esc(a.vocabulary)}</textarea></label></article>`}).join('')+restDayMarkup();$('days').querySelectorAll('article[data-day]').forEach(el=>{let d=+el.dataset.day;el.querySelectorAll('input,textarea').forEach(inp=>{inp.addEventListener('input',()=>{let a=get(selected,d);if(inp.type==='checkbox')a.checks[+inp.dataset.j]=inp.checked;else a[inp.dataset.field]=inp.value;state.days[key(selected,d)]=a;save();weekProgress();el.classList.toggle('complete',complete(a));el.querySelector('h3').textContent=fmt(date(selected,d))+' '+(complete(a)?'🌸':'🌱')})})});weekProgress()}
 function garden(){$('flowers').innerHTML=W.flatMap((w,i)=>w.rows.map((r,d)=>{let a=get(i,d),c=complete(a),p=a.checks.some(Boolean);return `<button title="${esc(fmt(date(i,d)))}" aria-label="${esc(fmt(date(i,d)))}" class="${c?'bloom':p?'partial':''}" data-w="${i}">${c?'🌸':p?'🌿':'🌱'}</button>`})).join('');$('flowers').querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=+b.dataset.w;render();tab('plan')})}
 $('examDate').value=iso(new Date());function preview(){let c=+$('correct').value,w=+$('wrong').value;$('scorePreview').textContent=c+w>80?'Doğru ve yanlış toplamı 80’i geçemez.':`Puan: ${(c*1.25).toLocaleString('tr-TR')} · Boş: ${80-c-w} · 80 puana kalan: ${Math.max(0,64-c)} doğru`};$('correct').oninput=$('wrong').oninput=preview;$('examForm').onsubmit=e=>{e.preventDefault();let c=+$('correct').value,w=+$('wrong').value;if(c+w>80){alert('Toplam 80’i geçemez');return}state.exams.push({id:crypto.randomUUID(),name:$('examName').value,date:$('examDate').value,correct:c,wrong:w,mode:$('examMode').value,note:$('examNote').value});save();$('examForm').reset();$('examDate').value=iso(new Date());preview();exams()};function exams(){let a=state.exams;$('examList').innerHTML=a.map((x,i)=>`<div class="panel"><b>${esc(x.name)} · ${x.correct*1.25} puan</b><p class="sub">${esc(x.date)} · ${x.correct}D / ${x.wrong}Y / ${80-x.correct-x.wrong}B · ${esc(x.mode)}</p><p>${esc(x.note)}</p><button data-del="${i}">Sil</button></div>`).join('');$('examList').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm('Deneme kaydı silinsin mi?')){state.exams.splice(+b.dataset.del,1);save();exams()}});let points=a.map((x,i)=>`${30+i*340/Math.max(1,a.length-1)},${170-x.correct*1.25*1.5}`);$('examChart').innerHTML=a.length?`<svg viewBox="0 0 400 200" role="img" aria-label="Deneme puanları"><line x1="30" y1="50" x2="370" y2="50" stroke="#ad8b97" stroke-dasharray="5 4"/><text x="32" y="43" font-size="12" fill="#65776a">80 hedef</text><polyline points="${points.join(' ')}" fill="none" stroke="#648b67" stroke-width="3"/>${points.map((p,i)=>{let [x,y]=p.split(',');return `<circle cx="${x}" cy="${y}" r="4" fill="#648b67"/><text x="${x}" y="${+y-9}" font-size="11" text-anchor="middle" fill="#34473d">${a[i].correct*1.25}</text>`}).join('')}</svg>`:''}
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='YDS-Bahcem-yedek-'+iso(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};$('import').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!cloudSync?.canReplace)throw Error('Önce hesabın bulut bağlantısının hazır olmasını bekle.');a=cloudSync.normalize(a);if(confirm('Mevcut kayıtlar bu yedekle değiştirilsin mi?')){state=a;save();render();exams();garden();alert('Yedek aktarıldı')}}catch(err){alert('Yedek okunamadı: '+err.message)}e.target.value=''};$('copySummary').onclick=async()=>{let s='YDS Bahçem ilerleme raporu\n'+Object.entries(state.days).map(([k,a])=>{let [w,d]=k.split('-').map(Number);return `${fmt(date(w,d))}: ${a.checks.filter(Boolean).length}/4 görev, ${a.minutes||0} dk, ${a.words||0} kelime. ${a.note||''}`}).join('\n')+'\nDenemeler:\n'+state.exams.map(e=>`${e.date} ${e.name}: ${e.correct*1.25} puan. ${e.note||''}`).join('\n');$('summary').value=s;$('summary').classList.remove('hidden');try{await navigator.clipboard.writeText(s);alert('Özet kopyalandı')}catch(e){$('summary').select()}};
