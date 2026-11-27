@@ -1,4 +1,4 @@
-import { firebaseConfig } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js?v=spark';
 
 const ui = window.bahcem;
 const login = document.getElementById('googleSignIn');
