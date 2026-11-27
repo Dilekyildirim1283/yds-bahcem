@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function text(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function day(fields) {
+      return fields.keys().hasOnly(['task0', 'task1', 'task2', 'task3', 'minutes', 'words', 'note', 'vocabulary'])
+        && fields.get('task0', false) is bool && fields.get('task1', false) is bool
+        && fields.get('task2', false) is bool && fields.get('task3', false) is bool
+        && text(fields.get('minutes', ''), 16) && text(fields.get('words', ''), 16)
+        && text(fields.get('note', ''), 16000) && text(fields.get('vocabulary', ''), 16000);
+    }
+
+    function exam(fields) {
+      let keys = ['name', 'date', 'correct', 'wrong', 'mode', 'note'];
+      return fields.keys().hasAll(keys) && fields.keys().hasOnly(keys)
+        && fields.correct is int && fields.wrong is int
+        && fields.correct >= 0 && fields.wrong >= 0 && fields.correct + fields.wrong <= 80
+        && text(fields.name, 240) && text(fields.date, 16)
+        && text(fields.mode, 80) && text(fields.note, 16000);
+    }
+
+    match /users/{uid}/days/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && id.matches('([0-9]|[12][0-9])-[0-5]') && day(request.resource.data);
+    }
+
+    match /users/{uid}/exams/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && id.matches('[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}') && exam(request.resource.data);
+    }
+  }
+}
